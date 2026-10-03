@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Read by WPML and by Polylang, which parses the same file in its
+	compatibility layer (src/modules/wpml/wpml-config.php, checked in
+	Polylang 3.8.7).
+
+	Only one option here holds text a shop would want to say differently in
+	each language: the label on the withdrawal link. Everything else the
+	plugin stores is a number, a switch, a page id or a list of product ids.
+
+	The wording of the five emails is not listed, and should not be: those
+	are WooCommerce email settings, stored as woocommerce_fdwb_*_settings,
+	and WooCommerce Multilingual already exposes every WooCommerce email's
+	subject, heading and body text for translation. Listing them here would
+	produce a second, competing set of strings.
+-->
+<wpml-config>
+	<admin-texts>
+		<key name="fdwb_button_label" />
+	</admin-texts>
+</wpml-config>

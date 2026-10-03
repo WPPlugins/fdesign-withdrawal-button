@@ -1,0 +1,102 @@
+/**
+ * Admin styles for the withdrawal queue.
+ *
+ * Kept close to core WordPress admin conventions so the screen reads as part
+ * of WooCommerce rather than a bolted-on panel.
+ */
+
+.fdwb-admin__cols {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+	margin-top: 1rem;
+}
+
+.fdwb-admin__main {
+	flex: 1 1 32rem;
+	min-width: 0;
+}
+
+.fdwb-admin__side {
+	flex: 0 1 20rem;
+}
+
+.fdwb-admin__main h2,
+.fdwb-card h2 {
+	margin: 1.5rem 0 0.5rem;
+	font-size: 1rem;
+}
+
+.fdwb-card {
+	margin-bottom: 1rem;
+	padding: 0.5rem 1rem 1rem;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.fdwb-card h2 {
+	margin-top: 0.75rem;
+}
+
+.fdwb-admin__quote {
+	padding: 0.75rem 1rem;
+	border-left: 4px solid #c3c4c7;
+	background: #f6f7f7;
+}
+
+.fdwb-admin__hint {
+	margin-bottom: 1rem;
+	padding: 0.75rem;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+/* Status and condition flags */
+
+.fdwb-flag {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	color: #1d2327;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.fdwb-flag--ok {
+	background: #edfaef;
+	color: #0a4b1e;
+}
+
+.fdwb-flag--warn {
+	background: #fcf0f1;
+	color: #8a1f24;
+}
+
+.fdwb-card--danger {
+	border-left: 3px solid #b32d2e;
+}
+
+.fdwb-flag--unknown {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.fdwb-flag--pending {
+	background: #fcf9e8;
+	color: #674600;
+}
+
+/* Column widths in the queue */
+
+.fdwb-requests .column-window,
+.fdwb-requests .column-status {
+	width: 8rem;
+}
+
+.fdwb-requests .column-received_at {
+	width: 11rem;
+}
