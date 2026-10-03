@@ -1464,3 +1464,7 @@ msgstr ""
 #: includes/frontend/class-fdwb-form-handler.php:144
 msgid "This form was open too long. Please send it again."
 msgstr ""
+
+#: fdesign-withdrawal-button.php
+msgid "Setup and support"
+msgstr ""

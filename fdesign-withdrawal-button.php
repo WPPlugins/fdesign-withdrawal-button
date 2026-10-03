@@ -3,7 +3,7 @@
  * Plugin Name:       FDesign Withdrawal Button for WooCommerce
  * Plugin URI:        https://fdesign.com.gr/fdesign-withdrawal-button-for-woocommerce/
  * Description:       Adds the electronic withdrawal function required by EU Directive 2023/2673 (Article 11a) to WooCommerce: a continuously available withdrawal form with two-step confirmation, an automatic acknowledgement of receipt on a durable medium, and an admin workflow for handling incoming requests.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Plugin version. Also used to trigger database upgrades.
  */
-define( 'FDWB_VERSION', '1.0.0' );
+define( 'FDWB_VERSION', '1.0.1' );
 
 /**
  * Absolute path to the plugin directory, with a trailing slash.
@@ -124,6 +124,8 @@ function fdwb_bootstrap() {
 			'plugin_action_links_' . plugin_basename( FDWB_FILE ),
 			'fdwb_plugin_action_links'
 		);
+
+		add_filter( 'plugin_row_meta', 'fdwb_plugin_row_meta', 10, 3 );
 	}
 
 	// Record the moment an order first reaches a status that starts the
@@ -243,6 +245,40 @@ function fdwb_plugin_action_links( $links ) {
 	);
 
 	return array_merge( $mine, $links );
+}
+
+/**
+ * Adds a link to the plugin's own page on its row in the Plugins screen.
+ *
+ * WordPress shows "Visit plugin site", the Plugin URI, only while it does not
+ * know the plugin comes from WordPress.org. Once the update check returns the
+ * plugin, that link becomes "View details", so the Plugin URI no longer appears
+ * anywhere in the dashboard. This puts it back as a link of its own, after the
+ * author's, and only in that case: before it, WordPress already links the page,
+ * and a second link to it would only repeat the first. The condition is the
+ * one WordPress itself uses to choose between the two.
+ *
+ * @param string[] $links       Row meta links already built.
+ * @param string   $file        Basename of the plugin whose row is being rendered.
+ * @param array    $plugin_data Plugin header data, merged with update check data.
+ * @return string[]
+ */
+function fdwb_plugin_row_meta( $links, $file, $plugin_data = array() ) {
+	if ( plugin_basename( FDWB_FILE ) !== $file ) {
+		return $links;
+	}
+
+	if ( empty( $plugin_data['slug'] ) || ! current_user_can( 'install_plugins' ) ) {
+		return $links;
+	}
+
+	$links[] = sprintf(
+		'<a href="%s">%s</a>',
+		esc_url( 'https://fdesign.com.gr/fdesign-withdrawal-button-for-woocommerce/' ),
+		esc_html__( 'Setup and support', 'fdesign-withdrawal-button' )
+	);
+
+	return $links;
 }
 
 add_action( 'plugins_loaded', 'fdwb_bootstrap' );
