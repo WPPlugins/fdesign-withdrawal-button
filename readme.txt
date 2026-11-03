@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, eu, compliance, consumer rights
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ This plugin builds that function into WooCommerce. It is a technical tool, not l
 * Writes the declared items onto the order as an order note, so the merchant sees the request where the money is.
 * Lets you exclude product categories, and virtual or downloadable products, that carry no right of withdrawal.
 * Asks for nothing beyond a name, an order number and a contact email. No IBAN, no mandatory reason.
-* Ready for translation. Greek and Polish translations are complete and submitted to translate.wordpress.org, from where WordPress installs them automatically once approved.
+* Translated into Greek and Polish: both translations are complete and approved on translate.wordpress.org, and WordPress installs them automatically on sites set to either language. More languages can be contributed there.
 * Works with Loco Translate, WPML and Polylang, including a separate withdrawal page for each language.
 
 = Built to survive a real shop =
@@ -139,6 +139,10 @@ Yes. The withdrawal page excludes itself from caching using the standard signal 
 
 Yes. The plugin declares HPOS compatibility, uses only WooCommerce order APIs, and is tested with both HPOS and the older posts storage.
 
+= Which PHP version does it need? =
+
+PHP 7.4 or later, the same minimum as WordPress and WooCommerce. That minimum is about compatibility, not safety: PHP versions that the PHP project no longer supports, 7.4 among them, receive no security fixes. The server should run a supported version, listed at https://www.php.net/supported-versions.php, kept at its latest release.
+
 = Can someone set it up for me? =
 
 Yes. FDesign, the author of the plugin, offers installation, a review of the email wording against your returns process, and monthly care. The details are on the [plugin's page on fdesign.com.gr](https://fdesign.com.gr/fdesign-withdrawal-button-for-woocommerce/). The plugin works fully without these services.
@@ -152,6 +156,10 @@ Yes. FDesign, the author of the plugin, offers installation, a review of the ema
 5. The settings tab, where the withdrawal window and the exclusions live.
 
 == Changelog ==
+
+= 1.0.2 =
+* Fix: the request history showed "Acknowledgement sent" even when the site's mailer refused the email, for example on a site where outgoing mail is not working. The entry is now written only when the mailer accepts the acknowledgement. The email itself, its wording and every setting are unchanged.
+* Tested with WordPress 7.1.3 and WooCommerce 11.2.1.
 
 = 1.0.1 =
 * Adds a "Setup and support" link to the plugin's row on the Plugins screen, pointing to the plugin's page on fdesign.com.gr.

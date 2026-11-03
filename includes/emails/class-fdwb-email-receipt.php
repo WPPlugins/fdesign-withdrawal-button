@@ -114,9 +114,12 @@ class FDWB_Email_Receipt extends WC_Email {
 	 * email; switching off the acknowledgement would leave it without a
 	 * compliant withdrawal function, so the setting is not offered here.
 	 *
+	 * Returns what the mailer answered, so the caller records the receipt only
+	 * when it left. False also covers a request with no address to send to.
+	 *
 	 * @param FDWB_Request  $request Stored request.
 	 * @param WC_Order|null $order   Linked order, if any.
-	 * @return void
+	 * @return bool
 	 */
 	public function trigger( $request, $order = null ) {
 		$this->setup_locale();
@@ -127,8 +130,10 @@ class FDWB_Email_Receipt extends WC_Email {
 
 		$this->placeholders['{reference}'] = $request->reference;
 
+		$sent = false;
+
 		if ( $this->get_recipient() ) {
-			$this->send(
+			$sent = $this->send(
 				$this->get_recipient(),
 				$this->get_subject(),
 				$this->get_content(),
@@ -138,6 +143,8 @@ class FDWB_Email_Receipt extends WC_Email {
 		}
 
 		$this->restore_locale();
+
+		return $sent;
 	}
 
 	/**

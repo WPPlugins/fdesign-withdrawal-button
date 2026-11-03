@@ -3,12 +3,12 @@
  * Plugin Name:       FDesign Withdrawal Button for WooCommerce
  * Plugin URI:        https://fdesign.com.gr/fdesign-withdrawal-button-for-woocommerce/
  * Description:       Adds the electronic withdrawal function required by EU Directive 2023/2673 (Article 11a) to WooCommerce: a continuously available withdrawal form with two-step confirmation, an automatic acknowledgement of receipt on a durable medium, and an admin workflow for handling incoming requests.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.0
- * WC tested up to:   11.1
+ * WC tested up to:   11.2
  * Author:            FDesign
  * Author URI:        https://fdesign.com.gr
  * Text Domain:       fdesign-withdrawal-button
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Plugin version. Also used to trigger database upgrades.
  */
-define( 'FDWB_VERSION', '1.0.1' );
+define( 'FDWB_VERSION', '1.0.2' );
 
 /**
  * Absolute path to the plugin directory, with a trailing slash.

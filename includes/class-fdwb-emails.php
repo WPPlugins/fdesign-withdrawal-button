@@ -159,13 +159,22 @@ class FDWB_Emails {
 		$emails = $mailer->get_emails();
 
 		if ( isset( $emails['FDWB_Email_Receipt'] ) && $emails['FDWB_Email_Receipt'] instanceof FDWB_Email_Receipt ) {
-			$emails['FDWB_Email_Receipt']->trigger( $request, $order );
+			$sent = $emails['FDWB_Email_Receipt']->trigger( $request, $order );
 
-			FDWB_Log::add(
-				$request->id,
-				FDWB_Log::ACTION_RECEIPT_SENT,
-				array( 'note' => $request->customer_email )
-			);
+			// Recorded only when the mailer did not refuse it. Up to 1.0.1 this was
+			// logged whatever wp_mail() answered, so the request screen said
+			// "Acknowledgement sent" on a site whose mail was broken, the one case
+			// the merchant most needs to know about. Only an explicit false counts
+			// as a refusal: before 11.1, WooCommerce passed on whatever a
+			// replacement mailer returned, and a mailer that answers nothing keeps
+			// the entry it always had.
+			if ( false !== $sent ) {
+				FDWB_Log::add(
+					$request->id,
+					FDWB_Log::ACTION_RECEIPT_SENT,
+					array( 'note' => $request->customer_email )
+				);
+			}
 		}
 
 		if ( isset( $emails['FDWB_Email_Admin'] ) && $emails['FDWB_Email_Admin'] instanceof FDWB_Email_Admin ) {
