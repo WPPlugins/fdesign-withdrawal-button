@@ -95,7 +95,7 @@ class FDWB_Shortcodes {
 	 * because it is the form. If it is running and the bypass is not, the two
 	 * disagree, and that is worth saying out loud.
 	 *
-	 * Runs once per request, and only on the front end.
+	 * Runs once per request, and only while a page is being served.
 	 *
 	 * @return void
 	 */
@@ -103,6 +103,18 @@ class FDWB_Shortcodes {
 		static $warned = false;
 
 		if ( $warned || is_admin() || ! function_exists( 'wc_get_logger' ) ) {
+			return;
+		}
+
+		// Not part of a page being served. WordPress chooses the template at
+		// `template_redirect`, after the bypass has run on `wp`, so a render
+		// before that is no page view: a WP-Cron or Action Scheduler job, a
+		// sitemap or an index another plugin builds from the page's content,
+		// XML-RPC. Nothing from it reaches a visitor as a page, so there are no
+		// headers to protect, and logging it sent a merchant looking for a
+		// widget that was not there. Checked before the flag below is set, so
+		// an early render cannot hide a real placement later in the request.
+		if ( ! did_action( 'template_redirect' ) ) {
 			return;
 		}
 
@@ -123,19 +135,22 @@ class FDWB_Shortcodes {
 			return;
 		}
 
-		$page = (int) get_queried_object_id();
 		$form = (int) get_option( 'fdwb_form_page_id' );
 
-		// A page view, but not of a single page: the blog index, an archive,
-		// search results, a 404, with the shortcode in a widget or template. No
-		// setting can fix that, so do not suggest one.
-		if ( 0 === $page ) {
+		// A page view, but not of a single page: search results, an archive,
+		// the blog index, a 404, with the shortcode in a widget, a template or
+		// a post shown in full. No setting can fix that, so do not suggest one.
+		// Decided by is_singular() rather than by the queried object's id: a
+		// category, tag or author archive and the posts page each have an id of
+		// their own, which the message below would report as the form's page.
+		if ( ! is_singular() ) {
 			wc_get_logger()->warning(
 				sprintf(
-					'The withdrawal form is rendering on a view that is not a single page (the blog index, an archive, '
-						. 'search results or a 404), most likely from a widget or a template, so no cache, referrer or '
-						. 'noindex headers were sent. The Form page setting is not the cause. Keep the [fdwb_form] '
-						. 'shortcode on the page that setting points at, page %d, and nowhere else.',
+					'The withdrawal form is rendering on %1$s, which is not a single page, most likely from a widget, '
+						. 'a template or a post shown in full there, so no cache, referrer or noindex headers were sent. '
+						. 'The Form page setting is not the cause. Keep the [fdwb_form] shortcode on the page that '
+						. 'setting points at, page %2$d, and nowhere else.',
+					self::view_name(),
 					$form
 				),
 				array( 'source' => 'fdesign-withdrawal-button' )
@@ -143,6 +158,8 @@ class FDWB_Shortcodes {
 
 			return;
 		}
+
+		$page = (int) get_queried_object_id();
 
 		wc_get_logger()->warning(
 			sprintf(
@@ -155,6 +172,34 @@ class FDWB_Shortcodes {
 			),
 			array( 'source' => 'fdesign-withdrawal-button' )
 		);
+	}
+
+	/**
+	 * Names the kind of view the form is rendering on, for the placement warning.
+	 *
+	 * In English, like every log message here: the log is read by whoever
+	 * looks after the shop, and support needs the same words on every site.
+	 *
+	 * @return string
+	 */
+	private static function view_name() {
+		if ( is_search() ) {
+			return 'search results';
+		}
+
+		if ( is_404() ) {
+			return 'a 404 page';
+		}
+
+		if ( is_home() ) {
+			return 'the blog index';
+		}
+
+		if ( is_archive() ) {
+			return 'an archive';
+		}
+
+		return 'a view';
 	}
 
 	/**

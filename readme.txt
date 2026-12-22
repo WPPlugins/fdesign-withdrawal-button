@@ -2,9 +2,9 @@
 Contributors: doeri
 Tags: woocommerce, withdrawal, eu, compliance, consumer rights
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -156,6 +156,12 @@ Yes. FDesign, the author of the plugin, offers installation, a review of the ema
 5. The settings tab, where the withdrawal window and the exclusions live.
 
 == Changelog ==
+
+= 1.0.3 =
+* Fix: the WooCommerce log could show the warning "The withdrawal form is rendering on a view that is not a single page" when no visitor had seen the form there: a scheduled WordPress task, or another plugin reading the withdrawal page's content to build a sitemap or a search index. These background reads are no longer logged.
+* The placement warning now says where the form appeared: search results, an archive, the blog index or a 404 page. A category, tag or author archive, or the page that lists the blog's posts, is no longer reported as if it were the form's page.
+* The form, the emails and every setting are unchanged.
+* Tested with WordPress 7.2 and WooCommerce 11.4.1.
 
 = 1.0.2 =
 * Fix: the request history showed "Acknowledgement sent" even when the site's mailer refused the email, for example on a site where outgoing mail is not working. The entry is now written only when the mailer accepts the acknowledgement. The email itself, its wording and every setting are unchanged.
